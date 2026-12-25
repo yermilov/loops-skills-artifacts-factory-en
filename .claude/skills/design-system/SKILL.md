@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Apply this deck's WAWTech design system when creating or modifying slides — the conference's light template («WAWTECH_Template_white») re-drawn as a fixed 1920×1080 stage, IBM Plex Sans + Inter Tight, the purple / magenta / mint palette, the four-tier type scale (96 / 80 / 32 / 24) and the `ww-` layout kit in `src/components/wawtech`. TRIGGER when creating a slide under `src/slides/`, styling slide content, editing CSS, picking colours or fonts, adjusting spacing, touching `src/design-system/` or `src/styles/slide-layouts.css`, when a hex value or px font-size shows up in a diff, or when a slide "doesn't look like the WAWTech template".
+description: Apply this deck's WAWTech design system when creating or modifying slides — the conference's light template («WAWTECH_Template_white») re-drawn as a fixed 1920×1080 stage, IBM Plex Sans + Inter Tight, the purple / magenta / mint palette, the four-tier type scale (96 / 80 / 40 / 30) and the `ww-` layout kit in `src/components/wawtech`. TRIGGER when creating a slide under `src/slides/`, styling slide content, editing CSS, picking colours or fonts, adjusting spacing, touching `src/design-system/` or `src/styles/slide-layouts.css`, when a hex value or px font-size shows up in a diff, or when a slide "doesn't look like the WAWTech template".
 ---
 
 ## Scope
@@ -83,8 +83,9 @@ Hierarchy inside a tier comes from **weight** (Plex 300 / 400 / 500 / 600 / 700)
 `deck-lint-allow font-size:` comment; don't add more of those without the same reason.
 
 Fonts: **IBM Plex Sans** for titles and body, **Inter Tight** available as `--font-tight` for
-small print, **IBM Plex Mono** for code. All load from Google Fonts in `src/index.css` and all
-carry Cyrillic.
+small print, **IBM Plex Mono** for code. All are self-hosted in `src/fonts/` and all
+carry Cyrillic. To add a family or a weight, edit `scripts/fetch-fonts.ts` and re-run it; never import
+from `fonts.googleapis.com`, because the deck has to run offline.
 
 ## Layouts
 
@@ -94,8 +95,6 @@ Start every new slide by copying the closest `src/slides/Layout*.tsx`:
 |---|---|---|
 | `TitleSlide` | 1 + 2 | rings backdrop, mint logo box + venue chip, ink title, magenta box with subtitle and speaker |
 | `AboutMeSlide` | — | no title band: two logo cards (ink «now», grey «before»), portrait with the LinkedIn QR on it |
-| `AgendaSlide` | 3 | caps rows with numbers; stages spotlight one row |
-| `sectionSlide()` | 11 / 18 | eyebrow + title + optional pill and columns, purple fade, big number |
 | `LayoutTwoColumns` | 5 | title band + two text columns |
 | `LayoutBullets` | — | magenta-bar bullets with staged reveal |
 | `LayoutIconCards` | 6 | tray of four tall cards with the template icons |

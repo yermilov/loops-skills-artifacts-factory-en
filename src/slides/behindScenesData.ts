@@ -8,8 +8,8 @@
  * respond in english, everything should be in english» — the room does not read Ukrainian).
  * Otherwise only: markdown marks stripped, a reply cut at a sentence end (…), the dev-server
  * address shortened, and the assistant called
- * «myclaw» as everywhere in this deck. `page` is the PDF page of the slide that exchange produced.
- * Nothing private is in here (see the privacy rule in CLAUDE.md) — keep it that way when adding.
+ * «myclaw» as everywhere in this deck. `page` is the key of its thumbnail (assets/bts/p-NN.jpg).
+ * Nothing private is in here (see the privacy rule in AGENTS.md) — keep it that way when adding.
  */
 export type Beat = {
   at: string;
