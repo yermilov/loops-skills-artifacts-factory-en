@@ -10,7 +10,7 @@ import { useAnimating } from '../components/frameSettled';
  * and the last ticket in, «proactive agent», is the one this talk is about.
  *
  * The ticket list is not invented: every one of them is a real round of work in
- * plun's history (github.com/yermilov/plun) — see the slide's notes.
+ * the history of an earlier product of mine — see the slide's notes.
  */
 
 type Kind = 'story' | 'bug' | 'task';
@@ -143,13 +143,13 @@ export const WhyNotSlide: SlideDefinition = {
     + 'every new tool, and in March 2026 a new event type that leaked into the UI. The numbers '
     + 'If the number helps: 246 commits touch the chat, 87 of them in December 2025 — but it is '
     + 'in your mouth, not on the slide. '
-    + 'Two of the tickets are not from plun and I should not claim they are: subscriptions and '
-    + 'rate limits, and running more than one agent at once. In plun neither was ever built — '
+    + 'Two of the tickets are not from that earlier product of mine and I should not claim they are: subscriptions and '
+    + 'rate limits, and running more than one agent at once. There neither was ever built — '
     + 'the only trace is a March 2026 fix to stop a new rate_limit_event from leaking into the '
     + 'UI. Both became real later, in myclaw, where usage resets and per-agent limits are '
     + 'tracked and agents are throttled by priority. They belong on this list because they are '
     + 'what a harness has to deal with, not because I solved them here. '
-    + 'Be honest about the permissions one: in plun I never built it — I set '
+    + 'Be honest about the permissions one: in that product I never built it — I set '
     + 'permissionMode: bypassPermissions on day one and took Edit and Write away instead. That '
     + 'is the reason in miniature: the SDK hands you the model\'s loop, and everything a '
     + 'terminal did for free is now yours to write — so the safety net is the first thing that '

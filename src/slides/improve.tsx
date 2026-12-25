@@ -28,33 +28,29 @@ import {
  * session slide's verdict line turned over, «✓ fixed …». (The LEDGER of problem
  * pills that every slide carried at its foot was taken off on 16.11.2026.)
  *
- * Yarik's outline (12.11.2026), drawn from what juggernaut actually is — the
- * project is aliased «myclaw» throughout the deck. The interfaces are
+ * Yarik's outline (12.11.2026), drawn from what the real product actually is —
+ * it is called «myclaw» throughout the deck. The interfaces are
  * RECREATIONS for the stage (tasks, sums and names are invented — the real app is
  * full of private data), but since 13.11.2026 they are recreations of the REAL
  * interface, studied in the running product: the web app's look and structure
- * (ledgerApp.tsx) and herdr's sidebar of spaces and agents (Herdr below). And
+ * (ledgerApp.tsx, in this folder) and herdr's sidebar of spaces and agents (Herdr below). And
  * the mechanics are read off the code, not memory:
- *   - the board, the per-task thread and the session attached back to its task:
- *     apps/web/src/routes/board.tsx, task-detail.tsx, session-view.tsx;
+ *   - the board, the per-task thread and the session attached back to its task;
  *   - the human's queue: an answer re-assigns the task to the agent that asked
- *     (apps/api/src/services/questions.ts — status todo, assignee = the asker);
+ *     (status todo, assignee = the asker);
  *   - artifacts: ONE html panel at the top of the task page, in two versions,
  *     `set_task_artifact(task_id, html_wide, html_narrow)`;
- *   - the pages: apps/web/src/routes — money, home, movies, books, music,
+ *   - the pages: money, home, movies, books, music,
  *     nanny, coffee, attack, sleep (and a dozen more);
- *   - the runner: `juggernaut start` polls GET /api/tasks/next every 60 s
- *     (apps/cli/src/features/tasks.ts, POLL_SECONDS) — plain code, no model —
+ *   - the runner: polls the server for the next task every 60 s — plain code, no model —
  *     and opens a herdr pane per task with the model and effort the SERVER
  *     resolved (task override → agent default → built-in);
- *   - any agent: juggernaut launches claude, codex and opencode; herdr 0.7's
+ *   - any agent: myclaw launches claude, codex and opencode; herdr 0.7's
  *     `agent start --kind` lists 24, cursor among them; codex and opencode can
- *     run OpenRouter models, its `:free` ones too (apps/cli/src/openrouter-provider.ts,
- *     packages/api-types/src/agent-models.ts);
+ *     run OpenRouter models, its `:free` ones too;
  *   - pacing: the server withholds lower priorities while a subscription runs
- *     ahead of its 7-day pace (apps/api/src/services/tasks.ts);
- *   - agents talking: `juggernaut review` / `consult` / `delegate`
- *     (apps/cli/src/review.ts, consult.ts, delegate.ts) — always the OTHER vendor.
+ *     ahead of its 7-day pace;
+ *   - agents talking: `myclaw review` / `consult` / `delegate` — always the OTHER vendor.
  */
 
 /** A browser window: the web app is the point of slides 1–4. */
@@ -76,8 +72,7 @@ export function Browser({ url, children }: { url: string; children: ReactNode })
 
 /*
  * The first view is the INBOX, and the inbox is a queue for the human — the rule is
- * read off the product (selectInboxCards in juggernaut's apps/web/src/routes/board.tsx,
- * 13.11.2026): a task is in it when it is assigned to ME, in any open status, or when
+ * read off the product (13.11.2026): a task is in it when it is assigned to ME, in any open status, or when
  * it sits with an agent in a status only a human can clear (blocked here). An agent
  * quietly working its task is NOT in it. Order: priority, then the newest.
  * So the car errand is NOT in the list while the agent has it, and lands on top only
@@ -149,8 +144,8 @@ type Moment = 0 | 1 | 2;
  * …and before all that, the task is BORN on screen (Yarik, 21.11.2026): a pointer
  * clicks «+ New task», the form opens, I type the title and the first comment, drop
  * the photo, give it to Claude Code at high priority and click «Create task». The
- * form is the product's own /tasks/new (apps/web/src/routes/new-task.tsx, read
- * 21.11.2026 at 031eea5): «← Back to board», Title*, First comment with
+ * form is the product's own /tasks/new (read
+ * 21.11.2026): «← Back to board», Title*, First comment with
  * «Attach · or drop files here», Status / Assignee / Priority, Cancel / ✓ Create task.
  * Cut for the slide: the Triggers and Recurrence sections under the three fields
  * (admin-only, and empty for a one-off task). The product's defaults are @me and
@@ -918,8 +913,8 @@ export function RunnerCode({
   );
 }
 
-/** The pace rule, as the server applies it when the daemon asks for the next task
- *  (juggernaut apps/api/src/services/tasks.ts): utilization of the 7-day window minus
+/** The pace rule, as the server applies it when the daemon asks for the next task:
+ *  utilization of the 7-day window minus
  *  the share of the window already elapsed. Above pace → low-priority work waits;
  *  more than 3 points above → only high is served. The two figures are illustrative;
  *  the card is the app's own, off its Agents page: the week's usage as a line against

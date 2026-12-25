@@ -24,7 +24,7 @@ import fordLine from '../assets/factory/ford-body-drop-1913.jpg';
  *   4. my philosophy of a software factory
  *
  * Leads for when the real slides get written (not on the slides, unverified
- * for the stage): the three hunters exist in juggernaut as recurring tasks with
+ * for the stage): the three hunters exist in myclaw as recurring tasks with
  * their own skills — `log-health-check`, `codebase-simplify-pass`,
  * `perf-health-check`.
  */
@@ -149,7 +149,7 @@ const REPAIR_LOOPS: { name: string; series: string; every: string; skill: string
 ];
 
 /** The architecture, as ONE diagram (Yarik, 16.11.2026: «replace the text with a
- *  diagram; take the text on the slide as the base and explore juggernaut's code» —
+ *  diagram; take the text on the slide as the base and explore myclaw's code» —
  *  of the first boxes-and-arrows draft: «повна скукотіща», go and see how good ones
  *  are drawn; of the second, an animated journey: yes, ByteByteGo-like is the taste,
  *  and five things it must show — every SCREEN I reach it from, that the
@@ -161,10 +161,10 @@ const REPAIR_LOOPS: { name: string; series: string; every: string; skill: string
  *  third, where every group sat in a card: «навіщо все у квадратних блоках? дай
  *  діаграмі дихати» — so nothing is framed now: the server is one round node with its
  *  parts on the rim, and everything else stands free on curved lines.
- *  Facts read off ~/src/juggernaut: CLAUDE.md § Stack and § Production deployment
+ *  Facts read off myclaw's own docs and code: the stack and the deployment
  *  (Hono on Bun, Postgres + PowerSync on Railway, the MCP server at /api/mcp, the
- *  Capacitor app), 26 folders under miniapps/, routes/wall.tsx («on a tablet or a
- *  TV»), apps/cli/src/start.ts (the runner) and the hosts the server code calls
+ *  Capacitor app), its 26 miniapps, the wall page («on a tablet or a
+ *  TV»), the runner and the hosts the server code calls
  *  (Monobank, Spotify, Google Maps, Open-Meteo, TMDB, Discogs, Open Library,
  *  Home Assistant). «280+» is a count of tool names in the MCP route files.
  *  Android Auto is on his word — it is not in that repository.
@@ -597,7 +597,7 @@ const SCENE_APPTASK: Scene = {
 };
 /** What the apptask slide draws: SCENE_APPTASK (which the later scenes spread) with a queue of
  *  the woken series instead of the errands — the same four as MINIAPP_LOOPS, the next slide,
- *  read off the live series on 22.11.2026 (Yarik: «онови приклади на основі того як в juggernaut
+ *  read off the live series on 22.11.2026 (Yarik: «онови приклади на основі того як в myclaw
  *  все реально налаштовано»): «Порекомендуй фільм/серіал…», «Купити каву», «Кава: розпізнати фото
  *  й оновити смак», «Відповісти на питання про книжки» — all four on the Claude Code agent. Nobody
  *  asks on this slide, as on the cron one: no screen starts step 1 and the chat stays idle. */
@@ -1458,9 +1458,9 @@ export const RepairLoopsSlide: SlideDefinition = {
 };
 
 /** What a miniapp puts into the queue (Yarik, 22.11.2026: after «miniapps can add a task to
- *  the queue», four real examples in the repair-loops' style). Read off juggernaut at
- *  41f7af0 (21.11.2026): a miniapp never files a task itself — in the same transaction as
- *  my tap it records a LOOP EVENT (`emitLoopEvent`, packages/platform/src/loop-events.ts),
+ *  the queue», four real examples in the repair-loops' style). Read off myclaw's
+ *  code on 21.11.2026: a miniapp never files a task itself — in the same transaction as
+ *  my tap it records a LOOP EVENT,
  *  a recurring series waits on that event's key, and the server releases its next
  *  occurrence into the queue; the occurrence carries a «⚡ Запущено подією …» comment.
  *    `event`  — the real key, and what emits it (from the key's own catalogue line)
@@ -1469,7 +1469,7 @@ export const RepairLoopsSlide: SlideDefinition = {
  *    `prompt` — that skill cut to five sentences of what it DOES; mine, not a quote
  *    `wake`   — the series' real wake rule: the debounce (it runs once that many minutes pass
  *               with no newer event, so a burst of taps is one run) and the fallback date
- *  Read off the live series on 22.11.2026 (Yarik: «онови приклади на основі того як в juggernaut
+ *  Read off the live series on 22.11.2026 (Yarik: «онови приклади на основі того як в myclaw
  *  все реально налаштовано»): the four briefs ARE the one sentence on the card («Метод цієї
  *  задачі — скіл X. Завантаж його і виконуй…», translated, the rest of it cut), the event keys
  *  match, and the cadences are coffee.changed 10 min / no fallback, media.suggestion.answered

@@ -55,7 +55,7 @@ import dyingToForgetCover from '../assets/music/58n0MyTEOVHzAlPowTVt4P.jpg';
  * then I say «make this artifact permanent — create a miniapp»: the agent writes the
  * page, a row appears in the sidebar, and the app opens it. Every click after that adds one more row
  * and opens that page, so the room watches the app grow. «Miniapp» is the
- * product's own word (a section of its sidebar; `apps/web/src/lib/launcher.ts`).
+ * product's own word (a section of its sidebar).
  *
  * The fourteen pages are RECREATIONS, each drawn after the real page as it looked
  * on 14.11.2026 — its sections, their order, their controls and their wording.
@@ -257,8 +257,8 @@ const Coffee = ({ phone }: { phone?: number }) => {
 
 /* — …and the same page on a phone: photograph a bag, and an agent fills its card — */
 
-/** The real flow on /coffee (apps/web/src/routes/coffee.tsx and the errands:coffee-intake
- *  skill, read 22.11.2026 at 031eea5): «СФОТОГРАФУВАТИ ПАЧКУ» opens the camera, the pack
+/** The real flow on /coffee (the page and the errands:coffee-intake
+ *  skill, read 22.11.2026): «СФОТОГРАФУВАТИ ПАЧКУ» opens the camera, the pack
  *  is saved with its photos and its card says «Розпізнається…»; a loop task, woken by
  *  the change, has an agent read the label — roaster, name, origin, process, notes — and
  *  fill the card, saying only what the pack says. Translated; the hint under the button is
@@ -737,8 +737,7 @@ const Books = () => (
 
 /* ─── Movies ──────────────────────────────────────────────────────────────── */
 
-/** Only the recommendations — the page's «Порада» card (apps/web/src/components/
- *  suggestion-card.tsx, seen live on /movies on 14.11.2026: a ✦ label, the poster,
+/** Only the recommendations — the page's «Порада» card (seen live on /movies on 14.11.2026: a ✦ label, the poster,
  *  title, kind · year, the agent's pitch, where it streams, the scores, «Add» / «Not
  *  this»). The FORM is the product's; the two titles are Yarik's own picks for the
  *  room — both by Nathan Fielder, both on his real list — not the two cards that
@@ -1129,7 +1128,7 @@ const Home = ({ t = 0 }: { t?: number }) => {
 };
 
 /* ─── Sleep ───────────────────────────────────────────────────────────────── */
-/* The real page (apps/web/src/routes/sleep.tsx) has a tab per person: «Я» with the
+/* The real page has a tab per person: «Я» with the
  * Health Connect nights and their score, and one per child with the Huckleberry
  * log — the forecast, the same regularity raster (naps included) and «По днях».
  * The frame cycles through the three tabs by itself. REAL data, at Yarik's word
@@ -1419,7 +1418,7 @@ const Sport = () => (
 );
 
 /* ─── Music ───────────────────────────────────────────────────────────────── */
-/* The real page (apps/web/src/routes/music.tsx): «Songs · duel and top 30» — the
+/* The real page: «Songs · duel and top 30» — the
  * duel card on top (DuelCard: «Which of these is better?», two sides, «Draw» — on the
  * slide its question reads «Which song do you want to listen to now?», his call 22.11.2026), the
  * ranking under it, and under the ranking the two playlists it mirrors into
@@ -1514,8 +1513,7 @@ const Music = ({ t = 0 }: { t?: number }) => {
         <div className="ww-ma__col">
           <L>Songs · duel and top 30</L>
           {/* Listening mode (Yarik, 22.11.2026), drawn after the real one — the duel card's
-              «Слухати» toggle (apps/web/src/routes/music.tsx, ListenToggle / ListenNote, and
-              lib/useListenMode.ts, read at 41f7af0): with it on, a tap is the vote AND starts
+              «Слухати» toggle: with it on, a tap is the vote AND starts
               that song in Spotify; the answered pair is held — the chosen side «▶ грає», the
               other fades — and the next pair comes only when the track is over («Далі →»
               skips the wait, never stops the music). Its draw button (greyed in this mode) is

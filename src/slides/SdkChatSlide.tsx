@@ -17,8 +17,8 @@ import { CornerRings } from '../components/wawtech';
  *   4. all the code, and the list gives way to the chat window it produces —
  *      every answer in that chat is one of the `allowedTools` doing its job.
  *
- * Schematic, after the real thing — plun, `apps/web/packages/backend/src`
- * (ClaudeSDKAgent.ts) as of late November 2025. `query`, the option names,
+ * Schematic, after the real thing — the backend of an earlier product of mine,
+ * as of late November 2025. `query`, the option names,
  * the `mcp__server__tool` naming and `permissionMode` are the SDK's own; the
  * prompt string and the server and tool lists are illustrative, there to show
  * the shape: one sentence of who it is, and a long list of what it can reach.
@@ -199,6 +199,6 @@ export const SdkChatSlide: SlideDefinition = {
     + 'Everything on the list is done — and it still does nothing on its own: it only runs while '
     + 'someone has that tab open and is typing. Nothing decides WHAT to do, nothing runs while you '
     + 'sleep, nothing reports back, nothing remembers that it already tried. That is the rest of the talk. '
-    + 'Schematic, after plun\'s own backend (ClaudeSDKAgent.ts), November 2025 — the option names are '
+    + 'Schematic, after the backend of an earlier product of mine, November 2025 — the option names are '
     + 'the SDK\'s, the lists are illustrative.',
 };
