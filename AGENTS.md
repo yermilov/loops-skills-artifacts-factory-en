@@ -11,6 +11,9 @@ Hosted on GitHub Pages at https://yermilov.github.io/loops-skills-artifacts-fact
 It wears the conference's light template, «WAWTECH_Template_white», re-drawn as React on a fixed
 1920×1080 stage.
 
+It is one talk, delivered live from this site — not a reusable slide framework or template, and not a
+demo of the real product: the assistant on the slides is a recreation called «myclaw».
+
 ## Read before you edit
 
 | Task | Read |
@@ -82,16 +85,22 @@ and find a slide by its `id` in the frame map rather than by an old link.
 - **The assistant is called «myclaw» everywhere the audience can see or hear it** (slides, drawn
   terminals, `notes`), never by the real product's name — because the talk tells one story about one
   assistant, and a second name reads as a second product.
-- **Import every asset; never write a path or a remote URL into `src`** — because a literal
-  `src="/x.png"` 404s under the Pages base path, and anything from another origin goes blank when the
-  hall's Wi-Fi dies (the deck has to run offline).
+- **Import every asset; never use a literal path or a remote URL as an image, clip or sound source** —
+  because a literal `src="/x.png"` 404s under the Pages base path, and anything from another origin goes
+  blank when the hall's Wi-Fi dies (the deck has to run offline).
 - **Animated content is MP4, not GIF** — because a GIF is many times larger and the first visit
   downloads the whole deck. To convert:
   `ffmpeg -i in.gif -vf "fps=15,scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -pix_fmt yuv420p -crf 28 out.mp4`
+- **Give every `<video>` an export state** — because the PDF export does not play video, so a plain
+  autoplaying clip can come out as an empty window. Show a still when `?export=1`, as `MementoSlide.tsx`
+  does, or use `Clip` from `history.tsx`, which parks on its last frame (with `asyncSettle: true` on the
+  slide when the clip is what its last reveal shows).
 - **A frame that plays by itself derives everything visible from one clock**: `useClock` (exported by
   `BootstrapSlide.tsx`), plus `useAnimating(…)` until its last phase — because the PDF export jumps that
   clock to its end, so a picture on any other timer is exported half-drawn, and the ready mark that tells
-  the speaker to click cannot see a JavaScript timer without `useAnimating`. `?export=1` in the URL shows the exported state.
+  the speaker to click cannot see a JavaScript timer without `useAnimating`. A scene that loops forever
+  takes `useLoopClock(exportAt)` from `FactoryFloorSlide.tsx` instead: it exports the moment you choose.
+  `?export=1` in the URL shows the exported state.
 - **No formatter: never run prettier on a file** — because none is configured and it reflows hundreds
   of unrelated lines. Match the neighbouring style by hand.
 
@@ -99,10 +108,12 @@ and find a slide by its `id` in the frame map rather than by an old link.
 
 `bun run check`, then look at the slide in `bun run dev`, through every reveal, at 1920×1080 and once
 at a wider and a taller window (1920×1000, 1440×1000): the stage stretches to the screen's aspect, so
-a layout that assumes exactly 1920×1080 shows a gap there.
+a layout that assumes exactly 1920×1080 shows a gap there. For a slide with a clip or a clock, look at
+`?export=1` too.
 
 After removing a slide, remove the CSS it owned; nothing warns about a dead rule. Search every `.tsx`
-for the class first, counting `` `ww-x--${…}` `` as a use of every `ww-x--*`.
+for the class first, counting any class built in a template (`` `ww-x--${…}` ``,
+`` `ww-x__${…}` ``) as a use of everything with that prefix.
 
 A change to `scripts/sw.template.js`, `src/utils/offline.ts` or the `offline` plugin in
 `vite.config.ts` needs an offline test on the production build (`bun run dev` has no service worker):

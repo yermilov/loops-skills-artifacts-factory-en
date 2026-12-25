@@ -31,6 +31,10 @@ tree use `TaskReplay` with an entry in `BIRTHS`. The page's own clock starts whe
 in export mode the clock is at its maximum, so the PDF shows the finished page. A replayed task keeps
 its real title and dates; the notes say what was compressed.
 
+**Family tree is the exception**: `TREE_BIRTH` has `stays: true`, so no page ever opens after the replay,
+live or in the PDF: the frame is the task itself. To change what it shows, edit `TREE_BIRTH.beats`; the
+`Tree` component is never rendered while `stays` is set.
+
 ## What is real on a page
 
 Each component's header comment says what is real, what is translated or cut, and what was left out. The

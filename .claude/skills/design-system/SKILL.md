@@ -72,14 +72,14 @@ bottom fade on section slides), `--ww-grad-card` (image placeholders). Derive ti
 
 | Tier | Token | px | Use |
 |---|---|---|---|
-| Hero | `--font-size-hero` | 96 | the title slide; the closing «Thank You!» and other display words (scaled up with `transform`, see below) |
+| Hero | `--font-size-hero` | 96 | the title slide; display words (scaled up with `transform`, see below) |
 | Heading | `--font-size-heading` | 80 | every other slide title; agenda rows; stat values |
 | Body | `--font-size-body` | 40 | everything else — paragraphs, bullets, card text, labels |
 | Code | `--font-size-code` | 30 | code blocks, pills, the section eyebrow |
 
 Hierarchy inside a tier comes from **weight** (Plex 300 / 400 / 500 / 600 / 700), **colour** and
-**capitals** — never from a fifth size. The template's huge display words («Thank You!», «96%»,
-«Break Slide») are the hero tier scaled with `transform: scale()` and carry a
+**capitals** — never from a fifth size. The huge display words (`.ww-bignum__value`,
+`.ww-bigtitle__text`) are the hero tier scaled with `transform: scale()` and carry a
 `deck-lint-allow font-size:` comment; don't add more of those without the same reason.
 
 Fonts: **IBM Plex Sans** for titles and body, **Inter Tight** available as `--font-tight` for
@@ -109,7 +109,7 @@ Start every new slide by copying the closest `src/slides/Layout*.tsx`:
 | `LayoutBreak` | 25 | grainy purple gradient, white title |
 | `LayoutBigTitle` | 24 | one huge bold word + outline pills |
 | `LayoutContacts` | 26 | «Get in touch» + QR |
-| `FinalSlide` | 27 | logo, «Thank You!», footer |
+| `FinalSlide` | 27 | two QR stands, thank-you stickers, the looping `BehindScenes` film |
 
 A slide with a `title` gets the standard title band (top-left, heading tier) and a padded flex
 column for its body. Full-composition slides omit `title` and position an absolutely-placed
@@ -146,4 +146,5 @@ via `prepare`). A justified exception carries `deck-lint-allow <rule>: <reason>`
 2. `bun run dev` → http://localhost:5173/loops-skills-artifacts-factory-en/ — look at the slide.
 3. `bun run pdf` and look at the page (1920×1080, max reveal) — it is also the organiser
    deliverable, so produce the final one LAST, after the final build.
-4. Check a phone in landscape (844×390): the stage just scales; nothing should reflow.
+4. Check a phone in landscape (844×390): the stage scales and widens to the
+   screen's aspect; nothing should overlap or clip.

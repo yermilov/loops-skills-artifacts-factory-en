@@ -1,7 +1,7 @@
 ---
 name: generate-image
 description: Generates images for this deck's slides via the media:generate-image skill, in the WAWTech light palette, and places them where the build can import them. Use when asked to create, generate, or design images for slides, presentations, or visual content.
-allowed-tools: Skill, Read, Write, Bash(cp:*), Bash(mv:*), Bash(ls:*)
+allowed-tools: Skill, Read, Write, Edit, Bash(cp:*), Bash(mv:*), Bash(ls:*)
 ---
 
 # Image generation for slides

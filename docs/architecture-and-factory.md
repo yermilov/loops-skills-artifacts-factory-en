@@ -8,7 +8,10 @@ Covers `src/slides/factory.tsx`, `improve.tsx`, `FactoryFloorSlide.tsx`, `Engine
 
 `Architecture` in `factory.tsx` is a 1696×904 box with everything placed in px and every line a
 hand-written SVG path. A new state of the system is a new `Scene` spread from the previous one, not new
-drawing code.
+drawing code. Inserting one mid-chain, spread the NEXT scene from it too, and then read every later scene:
+a field written out there as a literal (`onServer` in `SCENE_CRON`; `wires`, `laptops`, `notes`, `badges`
+in `SCENE_TWO`) replaces the inherited one, so your piece vanishes from that slide on unless you add it
+there as well. Look at every later architecture slide, not only the next one.
 
 - **It is retold in pieces, each right after the slide that motivates it.** That is why staged slides
   are CUT in two to let a scene in, not reordered: they share one frame component (`MiniappsFrame`) and
@@ -78,7 +81,7 @@ it play in `bun run dev` in a window whose stage is 16:9, or point `EXPORT_BEAT`
 
 A beat's `page` is only the KEY of its thumbnail (`src/assets/bts/p-NN.jpg`), numbered by the deck's order
 when it was made; most no longer equal the slide's position. To refresh one: `bun run pdf`, find the PDF
-page P of the slide the beat's prompt produced (the export prints `N/80 <id>` as it goes; the index in
+page P of the slide the beat's prompt produced (the export prints `N/<total> <id>` as it goes; the index in
 `scripts/frames.mts` output is 0-based, so add 1), then
 
 ```bash

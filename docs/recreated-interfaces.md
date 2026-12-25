@@ -68,6 +68,9 @@ The transcode is not optional: Remotion writes full-range `yuvj420p`, which brow
 `<asset>` is the composition id in lower case (`GptShellSession2023` → `gptshellsession2023.mp4`).
 `Prototype2024` has no asset: `MusicPrototypeSlide.tsx` plays that scene live in React.
 
+Two slides hold clip times copied by hand: `CHAT_UI_CUT` in `history.tsx` (from `PROMPT_2_AT` in
+`video/src/Chat2022.tsx`) and `CLIP_FROM` in `CopilotSlide.tsx`. After re-timing either clip, update them.
+
 ## A film still or clip
 
 Take it off the PLAYING video in the owner's logged-in Chrome. YouTube answers yt-dlp with 403, and
@@ -76,7 +79,8 @@ after a few seeks.
 
 - Still: seek the `<video>`, draw it on a canvas, download the PNG.
 - Clip: `video.captureStream()` → `MediaRecorder` → download the WebM, then cut with ffmpeg one frame
-  inside each edit (`select='gt(scene,0.12)'` finds them).
+  inside each edit (`select='gt(scene,0.12)'` finds them) and encode to MP4, the only video format the
+  deck preloads. Save a still of its last frame too: the PDF export needs it (`AGENTS.md`, Rules).
 - Look for a true HD upload first; an upscaled SD source stays soft.
 - A game trailer comes from the developer's press-kit page. Read their video policy first: Factorio's
   allows videos, not extracted assets.
